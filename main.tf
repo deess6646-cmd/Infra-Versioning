@@ -13,9 +13,9 @@ resource "aws_s3_bucket" "demo_bucket" {
 resource "aws_instance" "demo_ec2" {
   ami = "ami-0fc5d935ebf8bc3bc"
   instance_type = var.ec2_instance_type
-  key_name      = "my-key"
+  key_name      = "trail-key-pair"
   user_data = file("${path.module}/scripts/install.sh")
-  security_groups = ["default"]
+  security_groups = ["default2"]
 
   tags = {
     Name        = "DemoEC2Instance"
